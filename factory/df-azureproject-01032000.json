@@ -1,0 +1,16 @@
+{
+	"name": "df-azureproject-01032000",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "norwayeast",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1dce8446-9f60-478c-a670-832b99d1ea4a",
+		"tenantId": "34867ba9-b096-4997-8364-7a3fb8e6839a"
+	}
+}
