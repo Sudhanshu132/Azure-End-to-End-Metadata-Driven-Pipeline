@@ -14,7 +14,7 @@ Azure Data Factory (the `pipeline/`, `dataset/`, `linkedService/` and `factory/`
 |  source     |     | incremental copy   |     | cleansing, star schema |     | Declarative Pipelines  |     | (warehouse)       |
 |  control)   |     | ADLS Gen2 (Parquet)|     | ADLS Gen2 (Delta)      |     | SCD1/SCD2, ADLS Gen2   |     |                   |
 +-------------+     +--------------------+     +------------------------+     +------------------------+     +-------------------+
-                      | Logic Apps: alerts
+                      | Logic Apps: run notification
 
   SECURITY: Microsoft Entra ID (identities, access) + Azure Key Vault (secrets)
 ```
@@ -25,7 +25,7 @@ Azure Data Factory (the `pipeline/`, `dataset/`, `linkedService/` and `factory/`
 | GitHub | Source control for ADF and this bundle | This repository |
 | Azure Data Factory | Metadata-driven, incremental copy from SQL into bronze | `pipeline/incremental_ingestion.json`, `pipeline/incremental_loop.json` |
 | ADLS Gen2, bronze | Raw Parquet landing zone | `bronze` container |
-| Azure Logic Apps | Pipeline failure and success notifications | Planned (no Logic Apps activity in the ADF pipelines yet) |
+| Azure Logic Apps | Run notification after every loop run, whether it succeeded or failed | `Web1` activity in `pipeline/incremental_loop.json` |
 | Azure Databricks, silver | Auto Loader ingestion, cleansing, star-schema dimensions and fact | `src/silver/silver_Dimensions` -> `azure_cat.silver` |
 | Azure Databricks, gold | Lakeflow Spark Declarative Pipelines with AUTO CDC (SCD Type 1 and 2) | `src/gold/goldpipeline` -> `azure_cat.gold` |
 | Azure Synapse Analytics | Serving layer and warehouse for BI | Planned |
