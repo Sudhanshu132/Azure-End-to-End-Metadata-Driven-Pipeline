@@ -6,6 +6,8 @@ Azure Data Factory (the `pipeline/`, `dataset/`, `linkedService/` and `factory/`
 
 ## Architecture
 
+![Architecture](../docs/architecture.png)
+
 ```
   SOURCES                BRONZE                     SILVER                       GOLD                       SERVING
 +-------------+     +--------------------+     +------------------------+     +------------------------+     +-------------------+
