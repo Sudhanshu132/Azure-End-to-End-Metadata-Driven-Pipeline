@@ -11,18 +11,6 @@ An end-to-end Azure data engineering project built on a Spotify-style music stre
 
 ![Architecture](Azure-Architecture-Original.png)
 
-```
-  SOURCES                BRONZE                     SILVER                       GOLD                       SERVING
-+-------------+     +--------------------+     +------------------------+     +------------------------+     +-------------------+
-| Azure SQL DB| --> | Azure Data Factory | --> | Azure Databricks       | --> | Azure Databricks       | --> | Azure Synapse     |
-| GitHub (ADF |     | metadata-driven    |     | Spark + Auto Loader    |     | Lakeflow Spark         |     | Analytics         |
-|  source     |     | incremental copy   |     | cleansing, star schema |     | Declarative Pipelines  |     | (warehouse)       |
-|  control)   |     | ADLS Gen2 (Parquet)|     | ADLS Gen2 (Delta)      |     | SCD1/SCD2, ADLS Gen2   |     |                   |
-+-------------+     +--------------------+     +------------------------+     +------------------------+     +-------------------+
-                      | Logic Apps: run notification
-
-  SECURITY: Microsoft Entra ID (identities, access) + Azure Key Vault (secrets)
-```
 
 | Component | Role | Status |
 | --- | --- | --- |
