@@ -9,7 +9,7 @@ An end-to-end Azure data engineering project built on a Spotify-style music stre
 
 ## Architecture
 
-![Architecture](docs/architecture.png)
+![Architecture](Azure-Architecture-Original.png)
 
 ```
   SOURCES                BRONZE                     SILVER                       GOLD                       SERVING
